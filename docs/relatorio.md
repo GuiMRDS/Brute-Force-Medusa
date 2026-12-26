@@ -70,9 +70,10 @@ bash commands/http_bruteforce.sh <TARGET_IP> <USER> wordlist/passwords.txt /logi
 
 ## 4. Evidências
 
-> Preencha cada item abaixo com os artefatos do **seu** laboratório. As imagens
-> ficam em `evidences/` (pasta ignorada pelo Git — veja `.gitignore`); referencie-as
-> aqui no relatório. Documente o ciclo completo **ataque → detecção → mitigação**.
+> Preencha cada item abaixo com os artefatos do **seu** laboratório. As saídas e
+> prints ficam em [`evidences/`](../evidences/) (pasta **versionada** — veja o
+> checklist de captura em [`evidences/README.md`](../evidences/README.md)) e são
+> referenciadas aqui. Documente o ciclo completo **ataque → detecção → mitigação**.
 
 ### 4.1 Ataque
 

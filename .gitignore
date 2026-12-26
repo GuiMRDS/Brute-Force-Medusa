@@ -1,5 +1,5 @@
-# Evidências locais de laboratório (prints, capturas, logs sensíveis)
-evidences/
+# Evidências de laboratório agora SÃO versionadas — ver evidences/README.md.
+# Ainda ignoramos capturas de pacote e logs crus: cole trechos em .txt/.md.
 *.pcap
 *.log
 
