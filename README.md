@@ -28,6 +28,9 @@ Ataque-de-Brute-Force-de-Senhas-com-Medusa-e-Kali-Linux/
 │   └── README.md                 # Guia das contramedidas prontas para aplicar
 ├── docs/
 │   └── relatorio.md              # Relatório técnico com evidências e análise
+├── tests/
+│   ├── run_tests.sh              # Suíte de testes automatizados (sem ataque real)
+│   └── README.md                 # Documentação e saída dos testes
 ├── LICENSE                       # Licença MIT
 └── README.md
 ```
@@ -132,6 +135,20 @@ bash commands/ssh_bruteforce.sh
 ```
 
 > 🔒 **Obrigatório:** Use exclusivamente em redes e máquinas próprias ou em ambientes de laboratório criados para este fim. Nunca execute contra sistemas de terceiros.
+
+---
+
+## 🧪 Testes
+
+O projeto inclui uma suíte de testes que valida os scripts **sem executar
+nenhum ataque real** (usa um *mock* do Medusa para verificar a construção do
+comando e as guardas de erro):
+
+```bash
+bash tests/run_tests.sh
+```
+
+Detalhes e a saída da execução em [`tests/README.md`](tests/README.md).
 
 ---
 
