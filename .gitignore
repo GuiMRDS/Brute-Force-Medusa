@@ -1,0 +1,24 @@
+# Evidências locais de laboratório (prints, capturas, logs sensíveis)
+evidences/
+*.pcap
+*.log
+
+# Saídas do Medusa
+medusa.log
+*.out
+results/
+
+# Arquivos temporários do sistema
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Editores / IDEs
+.vscode/
+.idea/
+
+# Credenciais ou alvos reais (nunca versionar)
+targets.txt
+*.key
+*.pem

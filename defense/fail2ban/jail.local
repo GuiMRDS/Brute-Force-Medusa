@@ -1,0 +1,54 @@
+# =============================================================================
+# jail.local — Exemplo de configuração do Fail2ban para mitigar força bruta
+# -----------------------------------------------------------------------------
+# Copie para /etc/fail2ban/jail.local e ajuste conforme seu ambiente.
+# Recarregue com:  sudo systemctl restart fail2ban
+# Verifique status: sudo fail2ban-client status sshd
+# =============================================================================
+
+[DEFAULT]
+# Tempo de banimento do IP (10 minutos). Use -1 para banimento permanente.
+bantime  = 10m
+
+# Janela de observação: tentativas contadas dentro deste intervalo.
+findtime = 10m
+
+# Número de falhas dentro de "findtime" que dispara o banimento.
+maxretry = 5
+
+# Backend de leitura dos logs (systemd em distros modernas).
+backend  = systemd
+
+# Redes/IPs que nunca serão banidos (ex.: sua rede de administração).
+ignoreip = 127.0.0.1/8 ::1 192.168.56.0/24
+
+# Ação: bane via firewall. Combine com envio de e-mail se desejar.
+# action = %(action_mwl)s   # banir + e-mail com log (requer MTA configurado)
+
+# -----------------------------------------------------------------------------
+# SSH
+# -----------------------------------------------------------------------------
+[sshd]
+enabled  = true
+port     = ssh
+logpath  = %(sshd_log)s
+maxretry = 4
+bantime  = 1h
+
+# -----------------------------------------------------------------------------
+# FTP (vsftpd)
+# -----------------------------------------------------------------------------
+[vsftpd]
+enabled  = true
+port     = ftp,ftp-data,ftps,ftps-data
+logpath  = %(vsftpd_log)s
+maxretry = 5
+
+# -----------------------------------------------------------------------------
+# HTTP — autenticação de painéis web (Apache)
+# -----------------------------------------------------------------------------
+[apache-auth]
+enabled  = true
+port     = http,https
+logpath  = %(apache_error_log)s
+maxretry = 5

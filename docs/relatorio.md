@@ -54,13 +54,55 @@ bash commands/http_bruteforce.sh <TARGET_IP> <USER> wordlist/passwords.txt /logi
 
 - **Resultado esperado:** descoberta de senha em formulário sem proteção.
 - **Observação:** rate limiting, CAPTCHA e MFA mitigam fortemente o vetor.
+- **⚠️ Limitação do módulo:** o módulo `http` do Medusa com `-m "DIR:/caminho"`
+  testa autenticação **HTTP Basic/Digest** protegida por diretório. Ele **não**
+  faz brute force em formulários de login via **POST**. Para formulários web
+  (campos `usuário`/`senha` enviados por POST) use o parâmetro `FORM` do Medusa
+  com os campos e a condição de erro, ou o Hydra (`http-post-form`). Exemplo com
+  Hydra:
+  ```bash
+  hydra -l admin -P wordlist/passwords.txt <TARGET_IP> \
+    http-post-form "/login.php:user=^USER^&pass=^PASS^:F=senha incorreta"
+  ```
 
 ---
 
 ## 4. Evidências
 
-> Substitua esta seção pelos seus próprios prints/logs de laboratório
-> (saída do Medusa, logs de `/var/log/auth.log`, bloqueios do `fail2ban`, etc).
+> Preencha cada item abaixo com os artefatos do **seu** laboratório. As imagens
+> ficam em `evidences/` (pasta ignorada pelo Git — veja `.gitignore`); referencie-as
+> aqui no relatório. Documente o ciclo completo **ataque → detecção → mitigação**.
+
+### 4.1 Ataque
+
+- [ ] Saída do Medusa indicando a credencial encontrada (`ACCOUNT FOUND`).
+- [ ] Tempo total de execução e número de tentativas até o par válido.
+
+```text
+(cole aqui a saída relevante do Medusa)
+```
+
+### 4.2 Detecção
+
+- [ ] Trecho de `/var/log/auth.log` (SSH/FTP) mostrando as tentativas falhas.
+- [ ] Evento de log do servidor web, no caso do vetor HTTP.
+
+```text
+(cole aqui os trechos de log correspondentes)
+```
+
+### 4.3 Mitigação
+
+- [ ] Banimento do IP atacante pelo `fail2ban`:
+  ```bash
+  sudo fail2ban-client status sshd
+  ```
+- [ ] Nova execução do ataque **após** o hardening, demonstrando o bloqueio.
+- [ ] Regras ativas do firewall (`sudo ufw status verbose`).
+
+```text
+(cole aqui o status do fail2ban / ufw e a saída do ataque bloqueado)
+```
 
 ---
 

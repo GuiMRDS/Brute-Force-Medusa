@@ -22,8 +22,13 @@ Ataque-de-Brute-Force-de-Senhas-com-Medusa-e-Kali-Linux/
 │   └── http_bruteforce.sh        # Comandos para ataque via HTTP (painel web)
 ├── wordlist/
 │   └── passwords.txt             # Wordlist de senhas utilizada nos testes
+├── defense/
+│   ├── fail2ban/jail.local       # Configuração do Fail2ban (SSH, FTP, HTTP)
+│   ├── ufw/setup_ufw.sh          # Script de hardening de firewall com UFW
+│   └── README.md                 # Guia das contramedidas prontas para aplicar
 ├── docs/
 │   └── relatorio.md              # Relatório técnico com evidências e análise
+├── LICENSE                       # Licença MIT
 └── README.md
 ```
 
@@ -59,6 +64,12 @@ Simulação de ataque de força bruta contra formulários de login em painéis w
 medusa -h <TARGET_IP> -u <USER> -P wordlist/passwords.txt -M http -m DIR:/<LOGIN_PATH>
 ```
 
+> ⚠️ **Nota sobre o módulo HTTP:** o módulo `http` do Medusa (`-m DIR:`) testa
+> autenticação **HTTP Basic/Digest** protegida por diretório — **não**
+> formulários de login via POST. Para formulários web, use o parâmetro `FORM`
+> do Medusa ou o Hydra (`http-post-form`). Veja o detalhamento em
+> [`docs/relatorio.md`](docs/relatorio.md#33-http-painel-web).
+
 ---
 
 ## 🛡️ Defesa e Mitigação
@@ -78,6 +89,9 @@ Para cada serviço testado, o projeto documenta as principais contramedidas:
 - **UFW / iptables** — firewall para restringir acesso por IP e porta
 - **Autenticação multifator (MFA)** — segunda camada de verificação
 - **Monitoramento de logs** — `/var/log/auth.log` para SSH e FTP
+
+> 📁 Configurações prontas para aplicar estão em [`defense/`](defense/) —
+> `jail.local` do Fail2ban e script de hardening com UFW.
 
 ---
 
