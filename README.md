@@ -1,5 +1,8 @@
 # 🔑 Brute-Force-Medusa — Ataque de Força Bruta com Medusa e Kali Linux
 
+[![tests](https://github.com/GuiMRDS/Brute-Force-Medusa/actions/workflows/tests.yml/badge.svg)](https://github.com/GuiMRDS/Brute-Force-Medusa/actions/workflows/tests.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 > ⚠️ **Aviso Legal:** Este projeto foi desenvolvido **exclusivamente para fins educacionais**, em ambiente controlado e isolado. Nenhum código, comando ou técnica aqui descrita deve ser utilizada contra sistemas reais sem autorização explícita. O objetivo é compreender como ataques de força bruta funcionam para **fortalecer a segurança de sistemas e autenticações**.
 
 Projeto de **Cibersegurança** focado na simulação de ataques de força bruta contra serviços de autenticação (**SSH, FTP e HTTP**), utilizando **Kali Linux** e a ferramenta **Medusa**. O projeto também documenta as principais **contramedidas e boas práticas** de defesa contra esse tipo de ataque.
@@ -17,9 +20,14 @@ Demonstrar na prática como ataques de força bruta exploram senhas fracas em se
 ```
 Brute-Force-Medusa/
 ├── commands/
-│   ├── ssh_bruteforce.sh         # Comandos para ataque via SSH
-│   ├── ftp_bruteforce.sh         # Comandos para ataque via FTP
-│   └── http_bruteforce.sh        # Comandos para ataque via HTTP (painel web)
+│   ├── ssh_bruteforce.sh         # Ataque via SSH (Medusa)
+│   ├── ftp_bruteforce.sh         # Ataque via FTP (Medusa)
+│   └── http_bruteforce.sh        # Ataque a formulário HTTP POST (Hydra)
+├── lab/                          # Alvo vulnerável em Docker (SSH/FTP/HTTP)
+│   ├── docker-compose.yml        # Sobe os 3 serviços com credenciais fracas
+│   ├── ssh/Dockerfile            # Alvo SSH (login por senha habilitado)
+│   ├── web/login.php             # Formulário de login vulnerável
+│   └── README.md                 # Guia do ambiente-alvo
 ├── wordlist/
 │   └── passwords.txt             # Wordlist de senhas utilizada nos testes
 ├── defense/
@@ -37,7 +45,7 @@ Brute-Force-Medusa/
 
 ---
 
-## ⚔️ Protocolos Testados
+## ⚔️ Protocolos Abordados
 
 ### 🔴 SSH — Secure Shell
 
@@ -59,19 +67,25 @@ medusa -h <TARGET_IP> -u <USER> -P wordlist/passwords.txt -M ftp
 
 ---
 
-### 🔴 HTTP — Painel Web
+### 🔴 HTTP — Formulário de Login (Painel Web)
 
-Simulação de ataque de força bruta contra formulários de login em painéis web, explorando autenticações sem proteção contra múltiplas tentativas.
+Simulação de ataque de força bruta contra **formulários de login via POST** em
+painéis web, explorando autenticações sem proteção contra múltiplas tentativas.
+Aqui a ferramenta é o **Hydra** (`http-post-form`), não o Medusa — veja a nota
+abaixo.
 
 ```bash
-medusa -h <TARGET_IP> -u <USER> -P wordlist/passwords.txt -M http -m DIR:/<LOGIN_PATH>
+hydra -l <USER> -P wordlist/passwords.txt <TARGET_IP> \
+  http-post-form "/login.php:user=^USER^&pass=^PASS^:F=incorret"
 ```
 
-> ⚠️ **Nota sobre o módulo HTTP:** o módulo `http` do Medusa (`-m DIR:`) testa
-> autenticação **HTTP Basic/Digest** protegida por diretório — **não**
-> formulários de login via POST. Para formulários web, use o parâmetro `FORM`
-> do Medusa ou o Hydra (`http-post-form`). Veja o detalhamento em
-> [`docs/relatorio.md`](docs/relatorio.md#33-http-painel-web).
+> ⚠️ **Por que Hydra e não Medusa aqui?** O módulo `http` do Medusa (`-m DIR:`)
+> testa autenticação **HTTP Basic/Digest** protegida por diretório — **não**
+> formulários de login via POST. Para formulário web (campos `user`/`pass`
+> enviados por POST), a ferramenta adequada é o Hydra com `http-post-form`,
+> onde `F=` define o texto que marca uma tentativa de falha. SSH e FTP seguem
+> com Medusa. Detalhamento em
+> [`docs/relatorio.md`](docs/relatorio.md#33-http-formulário-de-login).
 
 ---
 
@@ -103,7 +117,9 @@ Para cada serviço testado, o projeto documenta as principais contramedidas:
 | Ferramenta | Uso |
 |---|---|
 | Kali Linux | Sistema operacional para testes de segurança |
-| Medusa | Ferramenta de força bruta para múltiplos protocolos |
+| Medusa | Força bruta de SSH e FTP |
+| Hydra | Força bruta de formulários de login HTTP (POST) |
+| Docker / Docker Compose | Sobe o alvo vulnerável de laboratório ([`lab/`](lab/)) |
 | SSH / FTP / HTTP | Protocolos alvo dos testes |
 | Wordlist | Lista de senhas para os ataques simulados |
 | Git / GitHub | Versionamento e documentação |
@@ -114,27 +130,35 @@ Para cada serviço testado, o projeto documenta as principais contramedidas:
 
 ### Pré-requisitos
 
-- Kali Linux instalado (físico ou em VM)
-- Medusa instalado:
+- Kali Linux (físico ou em VM) ou outra distro Linux
+- Ferramentas de ataque:
 ```bash
-sudo apt update && sudo apt install medusa -y
+sudo apt update && sudo apt install medusa hydra -y
 ```
-- Ambiente de laboratório isolado (ex: máquina virtual alvo com serviços habilitados)
+- **Docker + Docker Compose** (para subir o alvo de laboratório incluído em [`lab/`](lab/))
 
-### Executando os testes
+### Reproduzindo de ponta a ponta
+
+O repositório já inclui o **alvo vulnerável** em [`lab/`](lab/) — não é preciso
+montar uma VM alvo à mão. O ciclo completo fica a um comando de distância:
 
 ```bash
 # Clone o repositório
 git clone https://github.com/GuiMRDS/Brute-Force-Medusa.git
-
-# Acesse a pasta
 cd Brute-Force-Medusa
 
-# Execute o script desejado (exemplo SSH)
-bash commands/ssh_bruteforce.sh
+# 1) Suba o alvo vulnerável (SSH/FTP/HTTP com credenciais fracas)
+cd lab && docker compose up -d --build && cd ..
+
+# 2) Dispare um ataque (exemplo SSH na porta 2222 do alvo local)
+bash commands/ssh_bruteforce.sh 127.0.0.1 root wordlist/passwords.txt 2222
 ```
 
-> 🔒 **Obrigatório:** Use exclusivamente em redes e máquinas próprias ou em ambientes de laboratório criados para este fim. Nunca execute contra sistemas de terceiros.
+As credenciais plantadas e os comandos de FTP e HTTP estão em
+[`lab/README.md`](lab/README.md).
+
+> 🔒 **Obrigatório:** Use exclusivamente em redes e máquinas próprias ou no alvo
+> de laboratório incluído. Nunca execute contra sistemas de terceiros.
 
 ---
 
@@ -152,13 +176,20 @@ Detalhes e a saída da execução em [`tests/README.md`](tests/README.md).
 
 ---
 
-## 📚 O que foi Aprendido
+## 📚 Conceitos Abordados
+
+> Este repositório documenta e **automatiza o método**. Os itens abaixo são o
+> conhecimento que o projeto sustenta por meio dos scripts, da configuração de
+> defesa e do relatório — não alegam resultados de um ataque específico. As
+> observações empíricas (saída da ferramenta, logs, banimento do Fail2ban) são
+> capturadas ao rodar o laboratório e registradas em
+> [`evidences/`](evidences/) e no [relatório](docs/relatorio.md).
 
 - Como ataques de força bruta exploram autenticações sem proteção
-- Diferenças de comportamento entre os protocolos SSH, FTP e HTTP sob ataque
-- Uso prático da ferramenta **Medusa** para testes de penetração
-- Como wordlists influenciam a eficiência do ataque
-- Configuração de ferramentas de defesa como **Fail2ban** e firewall
+- Por que SSH, FTP e HTTP são alvos comuns e como cada protocolo expõe credenciais fracas
+- Como montar e automatizar comandos de força bruta com **Medusa** (SSH/FTP) e **Hydra** (formulários HTTP via POST)
+- O papel da wordlist na viabilidade do ataque
+- Configuração de ferramentas de defesa como **Fail2ban** e firewall (**UFW**)
 - Boas práticas de hardening de serviços de autenticação
 
 ---

@@ -17,8 +17,8 @@ Código de saída `0` = tudo passou; `1` = houve falha (útil para CI).
 | Grupo | Verificação |
 |---|---|
 | **1. Sintaxe** | `bash -n` em todos os scripts (`.sh`). |
-| **2. Construção do comando** | Módulo (`-M`), host (`-h`), porta (`-n`), `-f` e o `DIR:` do HTTP são montados corretamente. |
-| **3. Guardas de erro** | Falha controlada quando o Medusa não está instalado e quando a wordlist não existe. |
+| **2. Construção do comando** | SSH/FTP (Medusa): módulo (`-M`), host (`-h`), porta (`-n`), `-f`. HTTP (Hydra): `http-post-form`, path + campos `user`/`pass` e usuário (`-l`). |
+| **3. Guardas de erro** | Falha controlada quando o Medusa/Hydra não estão instalados e quando a wordlist não existe. |
 | **4. Integridade** | Wordlist não vazia, `jail.local` com seção `[sshd]`, `LICENSE` MIT presente. |
 
 ## Saída real da última execução
@@ -38,11 +38,13 @@ Código de saída `0` = tudo passou; `1` = houve falha (útil para CI).
   ✓ SSH usa -f (para no 1º hit)
   ✓ FTP usa módulo ftp
   ✓ FTP passa porta 21
-  ✓ HTTP usa módulo http
-  ✓ HTTP monta DIR com o path
+  ✓ HTTP usa Hydra http-post-form
+  ✓ HTTP monta o form (path + campos)
+  ✓ HTTP passa usuário com -l
 
 == 3. Guardas de erro ==
   ✓ sem medusa: falha controlada
+  ✓ sem hydra: falha controlada
   ✓ wordlist ausente: falha controlada
 
 == 4. Integridade dos artefatos ==
@@ -51,7 +53,7 @@ Código de saída `0` = tudo passou; `1` = houve falha (útil para CI).
   ✓ LICENSE MIT presente
 
 -----------------------------------------------
-Resultado: 18 passaram, 0 falharam.
+Resultado: 20 passaram, 0 falharam.
 -----------------------------------------------
 ```
 
