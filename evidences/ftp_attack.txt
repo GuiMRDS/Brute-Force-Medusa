@@ -1,0 +1,19 @@
+[*] Alvo .......: 127.0.0.1:21
+[*] Usuário ....: admin
+[*] Wordlist ...: wordlist/passwords.txt
+[*] Protocolo ..: FTP
+[*] Iniciando ataque de força bruta (ambiente de laboratório)...
+
+Medusa v2.3 [http://www.foofus.net] (C) JoMo-Kun / Foofus Networks <jmk@foofus.net>
+
+2026-12-26 18:27:50 ACCOUNT CHECK: [ftp] Host: 127.0.0.1 (1 of 1, 0 complete) User: admin (1 of 1, 0 complete) Password: 123456789 (1 of 34 complete)
+2026-12-26 18:27:50 ACCOUNT CHECK: [ftp] Host: 127.0.0.1 (1 of 1, 0 complete) User: admin (1 of 1, 0 complete) Password: password (2 of 34 complete)
+2026-12-26 18:27:50 ACCOUNT CHECK: [ftp] Host: 127.0.0.1 (1 of 1, 0 complete) User: admin (1 of 1, 0 complete) Password: 123456 (3 of 34 complete)
+2026-12-26 18:27:50 ACCOUNT CHECK: [ftp] Host: 127.0.0.1 (1 of 1, 0 complete) User: admin (1 of 1, 0 complete) Password: senha (4 of 34 complete)
+2026-12-26 18:27:50 ACCOUNT CHECK: [ftp] Host: 127.0.0.1 (1 of 1, 0 complete) User: admin (1 of 1, 0 complete) Password: admin123 (5 of 34 complete)
+2026-12-26 18:27:50 ACCOUNT FOUND: [ftp] Host: 127.0.0.1 User: admin Password: admin123 [SUCCESS]
+2026-12-26 18:27:51 ACCOUNT CHECK: [ftp] Host: 127.0.0.1 (1 of 1, 0 complete) User: admin (1 of 1, 1 complete) Password: root (6 of 34 complete)
+2026-12-26 18:27:51 ACCOUNT CHECK: [ftp] Host: 127.0.0.1 (1 of 1, 0 complete) User: admin (1 of 1, 1 complete) Password: senha123 (7 of 34 complete)
+2026-12-26 18:27:51 ACCOUNT CHECK: [ftp] Host: 127.0.0.1 (1 of 1, 0 complete) User: admin (1 of 1, 1 complete) Password: admin (8 of 34 complete)
+
+[*] Execução finalizada.
