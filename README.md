@@ -37,7 +37,7 @@ Brute-Force-Medusa/
 
 ---
 
-## ⚔️ Protocolos Testados
+## ⚔️ Protocolos Abordados
 
 ### 🔴 SSH — Secure Shell
 
@@ -152,13 +152,20 @@ Detalhes e a saída da execução em [`tests/README.md`](tests/README.md).
 
 ---
 
-## 📚 O que foi Aprendido
+## 📚 Conceitos Abordados
+
+> Este repositório documenta e **automatiza o método**. Os itens abaixo são o
+> conhecimento que o projeto sustenta por meio dos scripts, da configuração de
+> defesa e do relatório — não alegam resultados de um ataque específico. As
+> observações empíricas (saída da ferramenta, logs, banimento do Fail2ban) são
+> capturadas ao rodar o laboratório e registradas em
+> [`evidences/`](evidences/) e no [relatório](docs/relatorio.md).
 
 - Como ataques de força bruta exploram autenticações sem proteção
-- Diferenças de comportamento entre os protocolos SSH, FTP e HTTP sob ataque
-- Uso prático da ferramenta **Medusa** para testes de penetração
-- Como wordlists influenciam a eficiência do ataque
-- Configuração de ferramentas de defesa como **Fail2ban** e firewall
+- Por que SSH, FTP e HTTP são alvos comuns e como cada protocolo expõe credenciais fracas
+- Como montar e automatizar comandos de força bruta com **Medusa** (SSH/FTP) e **Hydra** (formulários HTTP via POST)
+- O papel da wordlist na viabilidade do ataque
+- Configuração de ferramentas de defesa como **Fail2ban** e firewall (**UFW**)
 - Boas práticas de hardening de serviços de autenticação
 
 ---
