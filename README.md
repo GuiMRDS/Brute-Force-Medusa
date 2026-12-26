@@ -1,5 +1,8 @@
 # 🔑 Brute-Force-Medusa — Ataque de Força Bruta com Medusa e Kali Linux
 
+[![tests](https://github.com/GuiMRDS/Brute-Force-Medusa/actions/workflows/tests.yml/badge.svg)](https://github.com/GuiMRDS/Brute-Force-Medusa/actions/workflows/tests.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 > ⚠️ **Aviso Legal:** Este projeto foi desenvolvido **exclusivamente para fins educacionais**, em ambiente controlado e isolado. Nenhum código, comando ou técnica aqui descrita deve ser utilizada contra sistemas reais sem autorização explícita. O objetivo é compreender como ataques de força bruta funcionam para **fortalecer a segurança de sistemas e autenticações**.
 
 Projeto de **Cibersegurança** focado na simulação de ataques de força bruta contra serviços de autenticação (**SSH, FTP e HTTP**), utilizando **Kali Linux** e a ferramenta **Medusa**. O projeto também documenta as principais **contramedidas e boas práticas** de defesa contra esse tipo de ataque.
