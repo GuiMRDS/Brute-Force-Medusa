@@ -17,9 +17,14 @@ Demonstrar na prática como ataques de força bruta exploram senhas fracas em se
 ```
 Brute-Force-Medusa/
 ├── commands/
-│   ├── ssh_bruteforce.sh         # Comandos para ataque via SSH
-│   ├── ftp_bruteforce.sh         # Comandos para ataque via FTP
-│   └── http_bruteforce.sh        # Comandos para ataque via HTTP (painel web)
+│   ├── ssh_bruteforce.sh         # Ataque via SSH (Medusa)
+│   ├── ftp_bruteforce.sh         # Ataque via FTP (Medusa)
+│   └── http_bruteforce.sh        # Ataque a formulário HTTP POST (Hydra)
+├── lab/                          # Alvo vulnerável em Docker (SSH/FTP/HTTP)
+│   ├── docker-compose.yml        # Sobe os 3 serviços com credenciais fracas
+│   ├── ssh/Dockerfile            # Alvo SSH (login por senha habilitado)
+│   ├── web/login.php             # Formulário de login vulnerável
+│   └── README.md                 # Guia do ambiente-alvo
 ├── wordlist/
 │   └── passwords.txt             # Wordlist de senhas utilizada nos testes
 ├── defense/
@@ -122,27 +127,35 @@ Para cada serviço testado, o projeto documenta as principais contramedidas:
 
 ### Pré-requisitos
 
-- Kali Linux instalado (físico ou em VM)
-- Medusa instalado:
+- Kali Linux (físico ou em VM) ou outra distro Linux
+- Ferramentas de ataque:
 ```bash
-sudo apt update && sudo apt install medusa -y
+sudo apt update && sudo apt install medusa hydra -y
 ```
-- Ambiente de laboratório isolado (ex: máquina virtual alvo com serviços habilitados)
+- **Docker + Docker Compose** (para subir o alvo de laboratório incluído em [`lab/`](lab/))
 
-### Executando os testes
+### Reproduzindo de ponta a ponta
+
+O repositório já inclui o **alvo vulnerável** em [`lab/`](lab/) — não é preciso
+montar uma VM alvo à mão. O ciclo completo fica a um comando de distância:
 
 ```bash
 # Clone o repositório
 git clone https://github.com/GuiMRDS/Brute-Force-Medusa.git
-
-# Acesse a pasta
 cd Brute-Force-Medusa
 
-# Execute o script desejado (exemplo SSH)
-bash commands/ssh_bruteforce.sh
+# 1) Suba o alvo vulnerável (SSH/FTP/HTTP com credenciais fracas)
+cd lab && docker compose up -d --build && cd ..
+
+# 2) Dispare um ataque (exemplo SSH na porta 2222 do alvo local)
+bash commands/ssh_bruteforce.sh 127.0.0.1 root wordlist/passwords.txt 2222
 ```
 
-> 🔒 **Obrigatório:** Use exclusivamente em redes e máquinas próprias ou em ambientes de laboratório criados para este fim. Nunca execute contra sistemas de terceiros.
+As credenciais plantadas e os comandos de FTP e HTTP estão em
+[`lab/README.md`](lab/README.md).
+
+> 🔒 **Obrigatório:** Use exclusivamente em redes e máquinas próprias ou no alvo
+> de laboratório incluído. Nunca execute contra sistemas de terceiros.
 
 ---
 

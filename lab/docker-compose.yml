@@ -1,0 +1,38 @@
+# =============================================================================
+# Alvo de laboratório VULNERÁVEL por design — SOMENTE para uso local e isolado.
+# -----------------------------------------------------------------------------
+# Sobe três serviços com credenciais FRACAS propositais, todas já presentes em
+# ../wordlist/passwords.txt, para que o ataque de força bruta "encontre" algo:
+#
+#   Serviço  Porta (host)  Usuário  Senha      (linha na wordlist)
+#   -------  ------------  -------  --------    --------------------
+#   SSH      2222          root     toor        toor
+#   FTP      21            admin    admin123     admin123
+#   HTTP     8080          admin    admin123     admin123  (formulário POST)
+#
+# ⚠️  NUNCA exponha estes containers à internet. É um alvo de treino.
+# =============================================================================
+services:
+  ssh-target:
+    build: ./ssh
+    container_name: bfm-ssh
+    ports:
+      - "2222:22"
+
+  ftp-target:
+    image: fauria/vsftpd
+    container_name: bfm-ftp
+    environment:
+      - FTP_USER=admin
+      - FTP_PASS=admin123
+    ports:
+      - "21:21"
+
+  web-target:
+    image: php:8.2-apache
+    container_name: bfm-web
+    volumes:
+      - ./web/login.php:/var/www/html/index.php:ro
+      - ./web/login.php:/var/www/html/login.php:ro
+    ports:
+      - "8080:80"
