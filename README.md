@@ -23,7 +23,7 @@ Ataque-de-Brute-Force-de-Senhas-com-Medusa-e-Kali-Linux/
 ├── wordlist/
 │   └── passwords.txt             # Wordlist de senhas utilizada nos testes
 ├── docs/
-│   └── relatorio.pdf             # Relatório técnico com evidências e análise
+│   └── relatorio.md              # Relatório técnico com evidências e análise
 └── README.md
 ```
 
@@ -108,10 +108,10 @@ sudo apt update && sudo apt install medusa -y
 
 ```bash
 # Clone o repositório
-git clone https://github.com/GuiMRDS/Ataque-de-Brute-Force-de-Senhas-com-Medusa-e-Kali-Linux.git
+git clone https://github.com/GuiMRDS/Brute-Force-Medusa.git
 
 # Acesse a pasta
-cd Ataque-de-Brute-Force-de-Senhas-com-Medusa-e-Kali-Linux
+cd Brute-Force-Medusa
 
 # Execute o script desejado (exemplo SSH)
 bash commands/ssh_bruteforce.sh
