@@ -1,0 +1,3 @@
+# Scripts de shell devem SEMPRE usar LF, mesmo em checkouts no Windows,
+# senão quebram ao rodar no Kali/Linux (erro "bad interpreter: \r").
+*.sh text eol=lf
