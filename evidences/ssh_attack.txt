@@ -1,0 +1,23 @@
+[*] Alvo .......: 127.0.0.1:2222
+[*] Usuário ....: root
+[*] Wordlist ...: wordlist/passwords.txt
+[*] Protocolo ..: SSH
+[*] Iniciando ataque de força bruta (ambiente de laboratório)...
+
+Medusa v2.3 [http://www.foofus.net] (C) JoMo-Kun / Foofus Networks <jmk@foofus.net>
+
+2026-12-26 18:27:33 ACCOUNT CHECK: [ssh] Host: 127.0.0.1 (1 of 1, 0 complete) User: root (1 of 1, 0 complete) Password: 123456 (1 of 34 complete)
+2026-12-26 18:27:33 ACCOUNT CHECK: [ssh] Host: 127.0.0.1 (1 of 1, 0 complete) User: root (1 of 1, 0 complete) Password: senha (2 of 34 complete)
+2026-12-26 18:27:33 ACCOUNT CHECK: [ssh] Host: 127.0.0.1 (1 of 1, 0 complete) User: root (1 of 1, 0 complete) Password: 123456789 (3 of 34 complete)
+2026-12-26 18:27:33 ACCOUNT CHECK: [ssh] Host: 127.0.0.1 (1 of 1, 0 complete) User: root (1 of 1, 0 complete) Password: password (4 of 34 complete)
+2026-12-26 18:27:37 ACCOUNT CHECK: [ssh] Host: 127.0.0.1 (1 of 1, 0 complete) User: root (1 of 1, 0 complete) Password: senha123 (5 of 34 complete)
+2026-12-26 18:27:37 ACCOUNT CHECK: [ssh] Host: 127.0.0.1 (1 of 1, 0 complete) User: root (1 of 1, 0 complete) Password: admin123 (6 of 34 complete)
+2026-12-26 18:27:37 ACCOUNT CHECK: [ssh] Host: 127.0.0.1 (1 of 1, 0 complete) User: root (1 of 1, 0 complete) Password: admin (7 of 34 complete)
+2026-12-26 18:27:37 ACCOUNT CHECK: [ssh] Host: 127.0.0.1 (1 of 1, 0 complete) User: root (1 of 1, 0 complete) Password: root (8 of 34 complete)
+2026-12-26 18:27:37 ACCOUNT CHECK: [ssh] Host: 127.0.0.1 (1 of 1, 0 complete) User: root (1 of 1, 0 complete) Password: toor (9 of 34 complete)
+2026-12-26 18:27:37 ACCOUNT FOUND: [ssh] Host: 127.0.0.1 User: root Password: toor [SUCCESS]
+2026-12-26 18:27:40 ACCOUNT CHECK: [ssh] Host: 127.0.0.1 (1 of 1, 0 complete) User: root (1 of 1, 1 complete) Password: qwerty (10 of 34 complete)
+2026-12-26 18:27:40 ACCOUNT CHECK: [ssh] Host: 127.0.0.1 (1 of 1, 0 complete) User: root (1 of 1, 1 complete) Password: 111111 (11 of 34 complete)
+2026-12-26 18:27:40 ACCOUNT CHECK: [ssh] Host: 127.0.0.1 (1 of 1, 0 complete) User: root (1 of 1, 1 complete) Password: 12345678 (12 of 34 complete)
+
+[*] Execução finalizada.

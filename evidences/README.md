@@ -24,9 +24,9 @@ bash commands/ssh_bruteforce.sh 127.0.0.1 root wordlist/passwords.txt 2222 \
   | tee evidences/ssh_attack.txt
 ```
 
-- [ ] `ssh_attack.txt` — saída do Medusa com o par válido.
-- [ ] `ftp_attack.txt` — idem para FTP.
-- [ ] `http_attack.txt` — saída do Hydra com a senha do formulário.
+- [x] `ssh_attack.txt` — saída do Medusa com o par válido.
+- [x] `ftp_attack.txt` — idem para FTP.
+- [x] `http_attack.txt` — saída do Hydra com a senha do formulário.
 
 ### 2. Detecção (logs do serviço)
 
@@ -49,4 +49,11 @@ alvo), para quem for ler o repositório entender o contexto de cada arquivo.
 
 | Arquivo | O que mostra | Data |
 |---|---|---|
-| _(preencha)_ | | |
+| `ssh_attack.txt` | Medusa encontra `root:toor` no SSH do lab (porta 2222) — `ACCOUNT FOUND [SUCCESS]` | 2026-12-26 |
+| `ftp_attack.txt` | Medusa encontra `admin:admin123` no FTP do lab (porta 21) — `ACCOUNT FOUND [SUCCESS]` | 2026-12-26 |
+| `http_attack.txt` | Hydra encontra `admin:admin123` no formulário POST (porta 8080) — `valid pair found` | 2026-12-26 |
+
+> ✅ **Fase de ataque capturada** contra o alvo de [`lab/`](../lab/) (Medusa v2.3 / Hydra v9.6).
+> As fases de **detecção** e **mitigação** (seções 2 e 3 acima) exigem um host Linux
+> real com `systemd`/`fail2ban` — os containers mínimos do lab não os possuem — e
+> seguem como próximo passo.
