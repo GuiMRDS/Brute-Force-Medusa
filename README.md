@@ -1,4 +1,4 @@
-# 🔑 Ataque de Brute Force de Senhas com Medusa e Kali Linux
+# 🔑 Brute-Force-Medusa — Ataque de Força Bruta com Medusa e Kali Linux
 
 > ⚠️ **Aviso Legal:** Este projeto foi desenvolvido **exclusivamente para fins educacionais**, em ambiente controlado e isolado. Nenhum código, comando ou técnica aqui descrita deve ser utilizada contra sistemas reais sem autorização explícita. O objetivo é compreender como ataques de força bruta funcionam para **fortalecer a segurança de sistemas e autenticações**.
 
@@ -15,7 +15,7 @@ Demonstrar na prática como ataques de força bruta exploram senhas fracas em se
 ## 🗂️ Estrutura do Projeto
 
 ```
-Ataque-de-Brute-Force-de-Senhas-com-Medusa-e-Kali-Linux/
+Brute-Force-Medusa/
 ├── commands/
 │   ├── ssh_bruteforce.sh         # Comandos para ataque via SSH
 │   ├── ftp_bruteforce.sh         # Comandos para ataque via FTP
