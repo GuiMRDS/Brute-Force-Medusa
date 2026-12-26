@@ -59,19 +59,25 @@ medusa -h <TARGET_IP> -u <USER> -P wordlist/passwords.txt -M ftp
 
 ---
 
-### 🔴 HTTP — Painel Web
+### 🔴 HTTP — Formulário de Login (Painel Web)
 
-Simulação de ataque de força bruta contra formulários de login em painéis web, explorando autenticações sem proteção contra múltiplas tentativas.
+Simulação de ataque de força bruta contra **formulários de login via POST** em
+painéis web, explorando autenticações sem proteção contra múltiplas tentativas.
+Aqui a ferramenta é o **Hydra** (`http-post-form`), não o Medusa — veja a nota
+abaixo.
 
 ```bash
-medusa -h <TARGET_IP> -u <USER> -P wordlist/passwords.txt -M http -m DIR:/<LOGIN_PATH>
+hydra -l <USER> -P wordlist/passwords.txt <TARGET_IP> \
+  http-post-form "/login.php:user=^USER^&pass=^PASS^:F=incorret"
 ```
 
-> ⚠️ **Nota sobre o módulo HTTP:** o módulo `http` do Medusa (`-m DIR:`) testa
-> autenticação **HTTP Basic/Digest** protegida por diretório — **não**
-> formulários de login via POST. Para formulários web, use o parâmetro `FORM`
-> do Medusa ou o Hydra (`http-post-form`). Veja o detalhamento em
-> [`docs/relatorio.md`](docs/relatorio.md#33-http-painel-web).
+> ⚠️ **Por que Hydra e não Medusa aqui?** O módulo `http` do Medusa (`-m DIR:`)
+> testa autenticação **HTTP Basic/Digest** protegida por diretório — **não**
+> formulários de login via POST. Para formulário web (campos `user`/`pass`
+> enviados por POST), a ferramenta adequada é o Hydra com `http-post-form`,
+> onde `F=` define o texto que marca uma tentativa de falha. SSH e FTP seguem
+> com Medusa. Detalhamento em
+> [`docs/relatorio.md`](docs/relatorio.md#33-http-formulário-de-login).
 
 ---
 
@@ -103,7 +109,9 @@ Para cada serviço testado, o projeto documenta as principais contramedidas:
 | Ferramenta | Uso |
 |---|---|
 | Kali Linux | Sistema operacional para testes de segurança |
-| Medusa | Ferramenta de força bruta para múltiplos protocolos |
+| Medusa | Força bruta de SSH e FTP |
+| Hydra | Força bruta de formulários de login HTTP (POST) |
+| Docker / Docker Compose | Sobe o alvo vulnerável de laboratório ([`lab/`](lab/)) |
 | SSH / FTP / HTTP | Protocolos alvo dos testes |
 | Wordlist | Lista de senhas para os ataques simulados |
 | Git / GitHub | Versionamento e documentação |

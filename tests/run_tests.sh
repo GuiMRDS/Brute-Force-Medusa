@@ -36,6 +36,14 @@ exit 0
 MOCK
 chmod +x "${MOCKDIR}/medusa"
 
+# O vetor HTTP usa Hydra (http-post-form); mock análogo.
+cat > "${MOCKDIR}/hydra" <<'MOCK'
+#!/usr/bin/env bash
+echo "HYDRA_CALLED $*"
+exit 0
+MOCK
+chmod +x "${MOCKDIR}/hydra"
+
 run_with_mock() { PATH="${MOCKDIR}:${PATH}" bash "$@" 2>&1; }
 run_no_mock()   { PATH="/usr/bin:/bin" bash "$@" 2>&1; }
 
@@ -60,8 +68,9 @@ echo "${out}" | grep -q -- "-M ftp"            && ok "FTP usa módulo ftp"      
 echo "${out}" | grep -q -- "-n 21"             && ok "FTP passa porta 21"           || nok "FTP: porta incorreta"
 
 out="$(run_with_mock commands/http_bruteforce.sh 10.0.0.5 admin wordlist/passwords.txt /login.php 80)"
-echo "${out}" | grep -q -- "-M http"           && ok "HTTP usa módulo http"         || nok "HTTP: módulo ausente"
-echo "${out}" | grep -q -- "DIR:/login.php"    && ok "HTTP monta DIR com o path"    || nok "HTTP: DIR incorreto"
+echo "${out}" | grep -q -- "http-post-form"                      && ok "HTTP usa Hydra http-post-form"   || nok "HTTP: http-post-form ausente"
+echo "${out}" | grep -q -- "/login.php:user=^USER^&pass=^PASS^"  && ok "HTTP monta o form (path + campos)" || nok "HTTP: form incorreto"
+echo "${out}" | grep -q -- "-l admin"                            && ok "HTTP passa usuário com -l"       || nok "HTTP: usuário incorreto"
 
 echo
 echo "== 3. Guardas de erro =="
@@ -70,6 +79,11 @@ echo "== 3. Guardas de erro =="
 out="$(run_no_mock commands/ssh_bruteforce.sh 10.0.0.5 root wordlist/passwords.txt)"; rc=$?
 { [ $rc -ne 0 ] && echo "${out}" | grep -qi "medusa"; } \
     && ok "sem medusa: falha controlada" || nok "sem medusa: não tratou"
+
+# 3a-bis. Hydra ausente (vetor HTTP) → deve sair != 0 com mensagem.
+out="$(run_no_mock commands/http_bruteforce.sh 10.0.0.5 admin wordlist/passwords.txt)"; rc=$?
+{ [ $rc -ne 0 ] && echo "${out}" | grep -qi "hydra"; } \
+    && ok "sem hydra: falha controlada" || nok "sem hydra: não tratou"
 
 # 3b. Wordlist inexistente (com mock) → deve sair != 0 com mensagem.
 out="$(run_with_mock commands/ssh_bruteforce.sh 10.0.0.5 root /caminho/inexistente.txt)"; rc=$?

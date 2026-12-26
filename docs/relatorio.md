@@ -46,7 +46,7 @@ bash commands/ftp_bruteforce.sh <TARGET_IP> <USER> wordlist/passwords.txt
 - **Resultado esperado:** acesso quando há credenciais padrão/fracas.
 - **Observação:** FTP em texto claro expõe credenciais; preferir SFTP.
 
-### 3.3 HTTP (painel web)
+### 3.3 HTTP (formulário de login)
 
 ```bash
 bash commands/http_bruteforce.sh <TARGET_IP> <USER> wordlist/passwords.txt /login.php
@@ -54,16 +54,17 @@ bash commands/http_bruteforce.sh <TARGET_IP> <USER> wordlist/passwords.txt /logi
 
 - **Resultado esperado:** descoberta de senha em formulário sem proteção.
 - **Observação:** rate limiting, CAPTCHA e MFA mitigam fortemente o vetor.
-- **⚠️ Limitação do módulo:** o módulo `http` do Medusa com `-m "DIR:/caminho"`
-  testa autenticação **HTTP Basic/Digest** protegida por diretório. Ele **não**
-  faz brute force em formulários de login via **POST**. Para formulários web
-  (campos `usuário`/`senha` enviados por POST) use o parâmetro `FORM` do Medusa
-  com os campos e a condição de erro, ou o Hydra (`http-post-form`). Exemplo com
-  Hydra:
+- **⚠️ Escolha da ferramenta:** este vetor usa **Hydra** (`http-post-form`), não
+  Medusa. O módulo `http` do Medusa com `-m "DIR:/caminho"` testa autenticação
+  **HTTP Basic/Digest** protegida por diretório — ele **não** faz brute force em
+  formulários de login via **POST**. Para formulário web (campos `user`/`pass`
+  enviados por POST) o Hydra é a ferramenta adequada:
   ```bash
   hydra -l admin -P wordlist/passwords.txt <TARGET_IP> \
-    http-post-form "/login.php:user=^USER^&pass=^PASS^:F=senha incorreta"
+    http-post-form "/login.php:user=^USER^&pass=^PASS^:F=incorret"
   ```
+  O token `F=` define o texto presente na resposta de **falha**; Hydra conclui
+  que achou a senha quando a resposta **deixa** de conter esse texto.
 
 ---
 
